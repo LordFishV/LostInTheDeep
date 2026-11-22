@@ -15,14 +15,12 @@ public class HidingSpot : InteractableObject<HidingSpotSO>
             PlayUseSound();
     }
 
-    public override void OnMouseHoverEnter()
-    {
-        throw new System.NotImplementedException();
+    public override void OnMouseHoverEnter(PlayerInteractor interactor) {
+        Debug.Log($"Hover Over {_data.DisplayName}");
     }
 
-    public override void OnMouseHoverExit()
-    {
-        throw new System.NotImplementedException();
+    public override void OnMouseHoverExit(PlayerInteractor interactor) {
+        Debug.Log($"Hover Exit {_data.DisplayName}");
     }
 
     public void OnPlayerExited() => PlayUseSound();

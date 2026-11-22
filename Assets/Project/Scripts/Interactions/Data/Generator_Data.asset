@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GeneratorSO
   _displayName: Generator
   _promptText: Interact
-  _worldPrefab: {fileID: 0}
-  _interactAudioClip: {fileID: 0}
+  _worldPrefab: {fileID: 3952694685242601047, guid: 7278669e4f1e01643affc85b4b3f2f49, type: 3}
+  _interactAudioClip: {fileID: 8300000, guid: 892917bb06b57184bb1ffd4122ade043, type: 3}
   _worldPrefabDamaged: {fileID: 2215336064304382887, guid: 219fed85bb6a1974087a553614654b7d, type: 3}
   _repairAudioClip: {fileID: 8300000, guid: 892917bb06b57184bb1ffd4122ade043, type: 3}
   _maxStoredCharge: 100

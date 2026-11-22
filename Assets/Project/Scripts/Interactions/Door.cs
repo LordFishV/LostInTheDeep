@@ -10,7 +10,7 @@ public class Door : RepairableObject<DoorSO>
     [SerializeField] private Vector3 _slideOffset = new Vector3(0f, 0f, 1.5f); // sliding only
     [SerializeField] private Override<float> _openDuration;
     [SerializeField] private Override<float> _openAngle;                       // rotating only
-    [SerializeField] private Transform _root;
+    [SerializeField] private Transform _motionRoot;
 
     private bool _isOpen;
     private Vector3 _closedPosition;
@@ -23,8 +23,8 @@ public class Door : RepairableObject<DoorSO>
     protected override void Awake() {
         base.Awake();
 
-        _closedPosition = _root.localPosition;
-        _closedRotation = _root.localRotation;
+        _closedPosition = _motionRoot.localPosition;
+        _closedRotation = _motionRoot.localRotation;
 
         _isOpen = _startsOpen;
         if (_isOpen) Apply(1f);
@@ -37,11 +37,13 @@ public class Door : RepairableObject<DoorSO>
         if (_animation != null) StopCoroutine(_animation);
         _animation = StartCoroutine(Animate(_isOpen ? 1f : 0f));
     }
-    public override void OnMouseHoverEnter() {
 
+    public override void OnMouseHoverEnter(PlayerInteractor interactor) {
+        Debug.Log($"Hover Over {_data.DisplayName}");
     }
-    public override void OnMouseHoverExit() {
 
+    public override void OnMouseHoverExit(PlayerInteractor interactor) {
+        Debug.Log($"Hover Exit {_data.DisplayName}");
     }
 
     private IEnumerator Animate(float target) {
@@ -67,14 +69,14 @@ public class Door : RepairableObject<DoorSO>
         _currentBlend = blend;
 
         if (_style == DoorStyle.Sliding)
-            _root.localPosition = _closedPosition + _slideOffset * blend;
+            _motionRoot.localPosition = _closedPosition + _slideOffset * blend;
         else
-            _root.localRotation = _closedRotation * Quaternion.Euler(0f, OpenAngle * blend, 0f);
+            _motionRoot.localRotation = _closedRotation * Quaternion.Euler(0f, OpenAngle * blend, 0f);
     }
 
     private void OnDrawGizmosSelected() {
         if (_style != DoorStyle.Sliding) return;
-        Vector3 from = _root.position;
-        Gizmos.DrawLine(from, from + _root.parent.TransformVector(_slideOffset));
+        Vector3 from = _motionRoot.position;
+        Gizmos.DrawLine(from, from + _motionRoot.parent.TransformVector(_slideOffset));
     }
 }

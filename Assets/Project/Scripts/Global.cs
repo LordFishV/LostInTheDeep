@@ -6,8 +6,8 @@ public interface IInteractable {
     /// <summary>The main call for player interaction</summary>
     /// <param name="interactor">The interactor affecting the object</param>
     void Interact(PlayerInteractor interactor);
-    public void OnMouseHoverEnter(); // Here for future implementation
-    public void OnMouseHoverExit(); // Here for future implementation
+    public void OnMouseHoverEnter(PlayerInteractor interactor); // Here for future implementation
+    public void OnMouseHoverExit(PlayerInteractor interactor); // Here for future implementation
 }
 
 public interface IChargeable {

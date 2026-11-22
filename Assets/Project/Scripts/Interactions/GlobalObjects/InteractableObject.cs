@@ -13,8 +13,8 @@ public abstract class InteractableObject<TData> : MonoBehaviour, IInteractable
 
     // IInteractable Functions
     public abstract void Interact(PlayerInteractor interactor);
-    public abstract void OnMouseHoverEnter();
-    public abstract void OnMouseHoverExit();
+    public abstract void OnMouseHoverEnter(PlayerInteractor interactor);
+    public abstract void OnMouseHoverExit(PlayerInteractor interactor);
 
 
     protected virtual void Awake() => RefreshVisuals();
