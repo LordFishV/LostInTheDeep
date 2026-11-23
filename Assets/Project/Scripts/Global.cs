@@ -1,13 +1,17 @@
 using System;
-using UnityEngine; // Only used for Unity spacific variables (Vectors)
+using UnityEngine;
 
 public interface IInteractable {
     string PromptText { get; }
-    /// <summary>The main call for player interaction</summary>
+    /// <summary>The main call for interaction</summary>
     /// <param name="interactor">The interactor affecting the object</param>
     void Interact(PlayerInteractor interactor);
-    public void OnMouseHoverEnter(PlayerInteractor interactor); // Here for future implementation
-    public void OnMouseHoverExit(PlayerInteractor interactor); // Here for future implementation
+    /// <summary>Called every frame in the PlayerInteractor script and is designed to popup UI elements of interactable objects display names</summary>
+    /// <param name="interactor">The interactor affecting the object</param>
+    public void OnMouseHoverEnter(PlayerInteractor interactor);
+    /// <summary>Called every frame in the PlayerInteractor script and is designed to hide popup UI elements of interactable objects display names</summary>
+    /// <param name="interactor">The interactor affecting the object</param>
+    public void OnMouseHoverExit(PlayerInteractor interactor);
 }
 
 public interface IChargeable {
@@ -17,6 +21,11 @@ public interface IChargeable {
     float MaxCharge { get; }
     /// <summary>Adds charge and returns how much was actually accepted.</summary>
     float AddCharge(float amount);
+}
+
+public interface IHealth {
+    void Heal();
+    void Damage();
 }
 
 public struct PlayerInputs {
@@ -33,11 +42,12 @@ public struct PlayerInputs {
 }
 
 /// <summary>Allows the ability to enable or dissable custom values</summary>
-/// <typeparam name="T">The data type of the value</typeparam>
+/// <typeparam name="T">The data type of the value (float, Vector, bool)</typeparam>
 [Serializable]
-public struct Override<T>
-{
+public struct Override<T> {
+    /// <summary>Wether to enable the custom value or not</summary>
     public bool Enabled;
+    /// <summary>The custom value you want to override with</summary>
     public T Value;
     /// <summary>If enabled is set to true use T value, otherwise use default value from Scriptable Object</summary>
     /// <param name="defaultValue">The default value from the Scriptable Object</param>

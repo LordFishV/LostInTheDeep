@@ -15,8 +15,9 @@ public class WalkerSO : ScriptableObject
     [SerializeField] private float _chaseAnglerSpeed = 120;
 
     [Header("Behaviour")]
-    [SerializeField, Min(0f)] private float _searchDuration = 6f;
-    [SerializeField, Min(0f)] private float _chaseDuration = 6;
+    [SerializeField, Min(0f)] private float _searchDuration = 4f;
+    [SerializeField, Min(0f)] private float _chaseDuration = 2f;
+    [SerializeField, Min(0f)] private float _attackRecharge = 2f;
     [SerializeField, Min(0.1f)] private float _catchRange = 1.2f;
 
     public string DisplayName => _displayName;
@@ -26,6 +27,7 @@ public class WalkerSO : ScriptableObject
     public float ChaseSpeed => _chaseSpeed;
     public float SearchDuration => _searchDuration;
     public float ChaseDuration => _chaseDuration;
+    public float AttackRecharge => _attackRecharge;
     public float CatchRange => _catchRange;
     public float ChaseAcceleration => _chaseAcceleration;
     public float ChaseAngularSpeed => _chaseAnglerSpeed;

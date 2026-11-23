@@ -6,10 +6,11 @@ using static UnityEditor.Experimental.GraphView.GraphView;
 [RequireComponent(typeof(NavMeshAgent), typeof(AIVision))]
 public class AIWalker : MonoBehaviour
 {
-    private enum State { Idle, Patrol, Chase, Search, Caught }
+    private enum State { Idle, Patrol, Chase, Search, Caught, Finished }
 
     [SerializeField] private WalkerSO _data;
     [SerializeField] private PlayerHiding _playerHiding;
+    [SerializeField] private PlayerHealth _playerHealth;
     [SerializeField] private Transform[] _patrolPoints;
     [SerializeField, Min(0f)] private float _waitAtPoint = 1.5f;
 
@@ -29,6 +30,8 @@ public class AIWalker : MonoBehaviour
     private void Start() => EnterPatrol();
 
     private void Update() {
+        if (_state is State.Finished) return;
+
         _seesPlayer = _vision.CanSeePlayer(_playerHiding, _data.SightRange, _data.FieldOfView);
 
         // Automaticaly sets the desired function call based on enemy state every frame.
@@ -37,7 +40,7 @@ public class AIWalker : MonoBehaviour
             case State.Patrol: UpdatePatrol(); break;
             case State.Chase: UpdateChase(); break;
             case State.Search: UpdateSearch(); break;
-            case State.Caught: break;
+            case State.Caught: UpdateCaught(); break;
         }
     }
 
@@ -107,6 +110,12 @@ public class AIWalker : MonoBehaviour
         if (_timer >= _data.SearchDuration) EnterPatrol();
     }
 
+    private void UpdateCaught() {   
+        _timer += Time.deltaTime;
+        if (_timer >= _data.AttackRecharge)
+            EnterChase();
+    }
+
     private void EnterListen() {
         _state = State.Idle;
         _agent.speed = 0f;
@@ -123,6 +132,7 @@ public class AIWalker : MonoBehaviour
     private void EnterChase() {
         _state = State.Chase;
         _timer = 0f;
+        _agent.isStopped = false; // undo EnterCaught
         _agent.speed = _data.ChaseSpeed;
     }
 
@@ -135,12 +145,26 @@ public class AIWalker : MonoBehaviour
 
     private void EnterCaught() {
         _state = State.Caught;
-        _agent.ResetPath();     // stop moving
+        _timer = 0f;
         _agent.isStopped = true;
-        OnCaughtPlayer();       // fires once
+        _agent.velocity = Vector3.zero;
+
+        _playerHealth.Damage();
+
+        if (_playerHealth.IsDead)
+            _state = State.Finished; // the Died event handles the fail state
     }
 
     private void OnCaughtPlayer() {
-        Debug.Log($"Player caught by {_data.DisplayName}."); // Hook fail state
+        if (_playerHealth.Health < 1) {
+            Debug.Log($"Player killed by {_data.DisplayName}."); // Hook fail state
+        } else {
+            Debug.Log($"Player caught by {_data.DisplayName}.");
+            _playerHealth.Damage();
+
+            _timer += Time.deltaTime;
+            if (_timer >= _data.AttackRecharge)
+                EnterChase();
+        }
     }
 }

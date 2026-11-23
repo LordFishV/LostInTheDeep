@@ -603,6 +603,7 @@ GameObject:
   - component: {fileID: 5041540671230298655}
   - component: {fileID: 1800278868434944864}
   - component: {fileID: 5551470283658161731}
+  - component: {fileID: 5176667081917225731}
   m_Layer: 6
   m_Name: Player
   m_TagString: Untagged
@@ -656,3 +657,17 @@ MonoBehaviour:
   _audioSource: {fileID: 9001430431481147660}
   _maxScrap: 10
   _volume: 0.75
+--- !u!114 &5176667081917225731
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7760210429927522159}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 09ac5e9a1b82e8445b46b1d49d568b2d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _maxHealth: 3
+  _health: 0
