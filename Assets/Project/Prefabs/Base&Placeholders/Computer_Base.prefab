@@ -188,6 +188,7 @@ MonoBehaviour:
   _data: {fileID: 11400000, guid: 547c4de0a16fd204f91b7eae3d069d23, type: 2}
   _visualRoot: {fileID: 4029356125912780610}
   _placeholder: {fileID: 338604368510888914}
+  _promptAnchor: {fileID: 8245811454930531006}
   _lore: {fileID: 11400000, guid: 52c7ee0abf27e1748a40239fb4018768, type: 2}
 --- !u!1 &5016100604881118482
 GameObject:

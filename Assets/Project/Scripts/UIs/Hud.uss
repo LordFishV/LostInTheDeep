@@ -1,0 +1,139 @@
+.hud-root {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+}
+
+/* health and scrap */
+
+.hud-corner {
+    position: absolute;
+    left: 32px;
+    top: 28px;
+}
+
+.hud-health {
+    flex-direction: row;
+    margin-bottom: 10px;
+}
+
+.hud-pip {
+    width: 26px;
+    height: 26px;
+    margin-right: 8px;
+    background-color: var(--color-danger);
+    border-width: 2px;
+    border-color: rgba(0, 0, 0, 0.5);
+    border-radius: 13px;
+}
+
+.hud-pip--empty {
+    background-color: rgba(255, 255, 255, 0.10);
+}
+
+.hud-scrap {
+    font-size: 20px;
+    -unity-font-style: bold;
+    letter-spacing: 2px;
+    color: var(--color-text);
+}
+
+/* Bottom: interact prompt */
+
+.hud-prompt-wrap {
+    position: absolute;
+    left: 0;
+    top: 0;
+    /* HudController sets left/top to the object's screen position.
+       This moves the box so its bottom centre sits on that point. */
+    translate: -50% -100%;
+}
+
+.hud-prompt {
+    flex-direction: row;
+    align-items: center;
+    padding: 4px;
+    background-color: rgba(0, 0, 0, 0.65);
+    border-width: 1px;
+    border-color: var(--color-border);
+    border-radius: 4px;
+}
+
+.hud-prompt__key {
+    min-width: 20px;
+    margin: 0;
+    padding: 2px 8px;
+    font-size: 18px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    color: var(--color-accent);
+    border-width: 1px;
+    border-color: var(--color-accent);
+    border-radius: 3px;
+}
+/* hiding status */
+
+.hud-status-wrap {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 28px;
+    align-items: center;
+}
+
+.hud-status {
+    padding: 6px 20px;
+    font-size: 16px;
+    -unity-font-style: bold;
+    letter-spacing: 3px;
+    color: var(--color-text);
+    background-color: rgba(0, 0, 0, 0.55);
+    border-width: 1px;
+    border-color: var(--color-border);
+    border-radius: 3px;
+}
+
+/* Lore screen (computers) */
+
+.lore-screen {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--color-backdrop);
+}
+
+.lore-panel {
+    width: 720px;
+    max-height: 80%;
+    padding: 36px 40px 30px 40px;
+    background-color: var(--color-panel);
+    border-width: 1px;
+    border-color: var(--color-accent);
+    border-radius: 6px;
+}
+
+.lore-title {
+    margin-bottom: 20px;
+    font-size: 28px;
+    -unity-font-style: bold;
+    letter-spacing: 2px;
+    color: var(--color-accent);
+}
+
+.lore-scroll {
+    max-height: 420px;
+    margin-bottom: 24px;
+}
+
+.lore-body {
+    font-size: 20px;
+    white-space: normal;
+    -unity-text-align: upper-left;
+    color: var(--color-text);
+}

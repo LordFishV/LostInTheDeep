@@ -8,6 +8,8 @@ public abstract class RepairableObject<TData> : InteractableObject<TData>
 
     protected bool _isBroken;
 
+    public override string PromptText => _isBroken ? _data.RepairPromptText : _data.PromptText;
+
     protected override void Awake() {
         _isBroken = _startsBroken; // before base.Awake spawns visuals
         base.Awake();

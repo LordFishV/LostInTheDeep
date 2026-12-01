@@ -12,8 +12,8 @@ public class PlayerInteractor : MonoBehaviour
 
     public IChargeable Gear { get; private set; }
     public PlayerHiding Hiding { get; private set; }
+    public event System.Action<IInteractable> TargetChanged;
 
-    private PlayerInputs _inputs;
     private IInteractable _lastTarget;
 
     private void Awake() {
@@ -41,12 +41,13 @@ public class PlayerInteractor : MonoBehaviour
         if (ReferenceEquals(target, _lastTarget)) return;
 
         if (IsAlive(_lastTarget))
-            _lastTarget.OnMouseHoverExit(this);
+            _lastTarget.OnHoverExit(this);
 
         _lastTarget = target;
+        TargetChanged?.Invoke(target); 
 
         if (target != null)
-            target.OnMouseHoverEnter(this);
+            target.OnHoverEnter(this);
     }
 
     // Interfaces bypass Unity's overloaded null check, so test the underlying object.
@@ -90,7 +91,4 @@ public class PlayerInteractor : MonoBehaviour
 
         return bestTarget;
     }
-
-    [System.Diagnostics.Conditional("UNITY_EDITOR")]
-    private static void Log(string message) => Debug.Log(message);
 }

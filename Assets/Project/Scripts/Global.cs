@@ -3,15 +3,16 @@ using UnityEngine;
 
 public interface IInteractable {
     string PromptText { get; }
+    Vector3 PromptWorldPosition { get; }
     /// <summary>The main call for interaction</summary>
     /// <param name="interactor">The interactor affecting the object</param>
     void Interact(PlayerInteractor interactor);
     /// <summary>Called every frame in the PlayerInteractor script and is designed to popup UI elements of interactable objects display names</summary>
     /// <param name="interactor">The interactor affecting the object</param>
-    public void OnMouseHoverEnter(PlayerInteractor interactor);
+    public void OnHoverEnter(PlayerInteractor interactor);
     /// <summary>Called every frame in the PlayerInteractor script and is designed to hide popup UI elements of interactable objects display names</summary>
     /// <param name="interactor">The interactor affecting the object</param>
-    public void OnMouseHoverExit(PlayerInteractor interactor);
+    public void OnHoverExit(PlayerInteractor interactor);
 }
 
 public interface IChargeable {

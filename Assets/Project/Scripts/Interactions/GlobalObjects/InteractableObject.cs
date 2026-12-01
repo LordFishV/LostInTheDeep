@@ -6,15 +6,19 @@ public abstract class InteractableObject<TData> : MonoBehaviour, IInteractable
     [SerializeField] protected TData _data;
     [SerializeField] private Transform _visualRoot; // falls back to this transform
     [SerializeField] private GameObject _placeholder;
+    [SerializeField] private Transform _promptAnchor; // optional, falls back to this transform
 
     private GameObject _visualInstance;
-
-    public string PromptText => _data.PromptText;
+    public virtual string PromptText => _data.PromptText;
+    public Vector3 PromptWorldPosition => (
+        _promptAnchor != null
+            ? _promptAnchor
+            : transform).position;
 
     // IInteractable Functions
     public abstract void Interact(PlayerInteractor interactor);
-    public abstract void OnMouseHoverEnter(PlayerInteractor interactor);
-    public abstract void OnMouseHoverExit(PlayerInteractor interactor);
+    public abstract void OnHoverEnter(PlayerInteractor interactor);
+    public abstract void OnHoverExit(PlayerInteractor interactor);
 
 
     protected virtual void Awake() => RefreshVisuals();

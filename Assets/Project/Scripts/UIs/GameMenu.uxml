@@ -1,0 +1,90 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="UITheme.uss" />
+    <Style src="GameMenu.uss" />
+
+    <ui:VisualElement name="menu-root" class="menu-root theme">
+
+        <!-- START MENU -->
+        <ui:VisualElement name="start-menu" class="menu-screen hidden">
+            <ui:VisualElement class="menu-content">
+                <ui:Label text="GAME TITLE" class="game-title" />
+                <ui:VisualElement class="menu-buttons">
+                    <ui:Button name="new-game-button" text="New Game" class="menu-button" />
+                    <ui:Button name="continue-button" text="Continue" class="menu-button" />
+                    <ui:Button name="settings-button" text="Settings" class="menu-button" />
+                    <ui:Button name="quit-button" text="Quit" class="menu-button" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- SETTINGS MENU -->
+        <ui:VisualElement name="settings-menu" class="menu-screen hidden">
+            <ui:VisualElement class="menu-content">
+                <ui:Label text="Settings" class="game-title" />
+                <ui:VisualElement class="menu-buttons">
+                    <ui:Button name="graphics-button" text="Graphics" class="menu-button" />
+                    <ui:Button name="audio-button" text="Audio" class="menu-button" />
+                    <ui:Button name="settings-back-button" text="Back" class="menu-button" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- GRAPHICS MENU -->
+        <ui:VisualElement name="graphics-menu" class="menu-screen hidden">
+            <ui:VisualElement class="menu-content">
+                <ui:Label text="Graphics" class="game-title" />
+                <ui:DropdownField name="quality-dropdown" label="Quality" class="menu-setting" />
+                <ui:Toggle name="fullscreen-toggle" label="Fullscreen" class="menu-setting" />
+                <ui:VisualElement class="menu-buttons">
+                    <ui:Button name="graphics-back-button" text="Back" class="menu-button" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- AUDIO MENU -->
+        <ui:VisualElement name="audio-menu" class="menu-screen hidden">
+            <ui:VisualElement class="menu-content">
+                <ui:Label text="Audio" class="game-title" />
+                <ui:Slider name="master-volume-slider" label="Master Volume" low-value="0" high-value="1" value="1" class="menu-setting" />
+                <ui:VisualElement class="menu-buttons">
+                    <ui:Button name="audio-back-button" text="Back" class="menu-button" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- EXIT CONFIRMATION -->
+        <ui:VisualElement name="exit-menu" class="menu-screen hidden">
+            <ui:VisualElement class="menu-content">
+                <ui:Label text="Quit the game?" class="game-title" />
+                <ui:VisualElement class="menu-buttons">
+                    <ui:Button name="confirm-exit-button" text="Yes" class="menu-button menu-button--danger" />
+                    <ui:Button name="cancel-exit-button" text="No" class="menu-button" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- PAUSE MENU -->
+        <ui:VisualElement name="pause-menu" class="menu-screen hidden">
+            <ui:VisualElement class="menu-content">
+                <ui:Label text="Paused" class="game-title" />
+                <ui:VisualElement class="menu-buttons">
+                    <ui:Button name="resume-button" text="Resume" class="menu-button" />
+                    <ui:Button name="pause-settings-button" text="Settings" class="menu-button" />
+                    <ui:Button name="pause-menu-button" text="Exit to Main Menu" class="menu-button menu-button--danger" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- GAME OVER MENU -->
+        <ui:VisualElement name="death-menu" class="menu-screen hidden">
+            <ui:VisualElement class="menu-content">
+                <ui:Label text="Game Over" class="game-title game-title--danger" />
+                <ui:VisualElement class="menu-buttons">
+                    <ui:Button name="restart-button" text="Restart" class="menu-button" />
+                    <ui:Button name="death-menu-button" text="Exit to Main Menu" class="menu-button menu-button--danger" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+    </ui:VisualElement>
+</ui:UXML>

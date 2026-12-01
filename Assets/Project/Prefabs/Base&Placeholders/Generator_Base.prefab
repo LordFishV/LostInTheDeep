@@ -188,6 +188,7 @@ MonoBehaviour:
   _data: {fileID: 11400000, guid: 533f1aa23d872e242ad427542e237715, type: 2}
   _visualRoot: {fileID: 4029356125912780610}
   _placeholder: {fileID: 338604368510888914}
+  _promptAnchor: {fileID: 8245811454930531006}
   _startsBroken: 0
   _maxStartingCharge:
     Enabled: 0

@@ -1,0 +1,37 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="UITheme.uss" />
+    <Style src="Hud.uss" />
+
+    <ui:VisualElement name="hud-root" class="hud-root theme" picking-mode="Ignore">
+
+        <!-- TOP LEFT: health and scrap -->
+        <ui:VisualElement class="hud-corner" picking-mode="Ignore">
+            <ui:VisualElement name="health-row" class="hud-health" picking-mode="Ignore" />
+            <ui:Label name="scrap-label" text="SCRAP  0 / 0" class="hud-scrap" picking-mode="Ignore" />
+        </ui:VisualElement>
+
+        <!-- TOP CENTRE: hiding status -->
+        <ui:VisualElement name="status-wrap" class="hud-status-wrap hidden" picking-mode="Ignore">
+            <ui:Label name="status-label" text="HIDDEN" class="hud-status" picking-mode="Ignore" />
+        </ui:VisualElement>
+
+        <!-- BOTTOM: interact prompt -->
+        <ui:VisualElement name="prompt-wrap" class="hud-prompt-wrap hidden" picking-mode="Ignore">
+            <ui:VisualElement class="hud-prompt" picking-mode="Ignore">
+                <ui:Label name="prompt-key" text="E" class="hud-prompt__key" picking-mode="Ignore" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- LORE SCREEN (computers) -->
+        <ui:VisualElement name="lore-screen" class="lore-screen hidden">
+            <ui:VisualElement class="lore-panel">
+                <ui:Label name="lore-title" text="Title" class="lore-title" />
+                <ui:ScrollView class="lore-scroll">
+                    <ui:Label name="lore-body" text="" class="lore-body" />
+                </ui:ScrollView>
+                <ui:Button name="lore-close-button" text="Close" class="menu-button" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+    </ui:VisualElement>
+</ui:UXML>

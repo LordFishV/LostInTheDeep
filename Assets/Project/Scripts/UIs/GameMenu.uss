@@ -1,0 +1,83 @@
+.menu-root {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+}
+
+/* Each menu is a full-screen dimmed layer with a centred panel. */
+.menu-screen {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--color-backdrop);
+}
+
+.menu-content {
+    width: 420px;
+    padding: 40px 36px 30px 36px;
+    background-color: var(--color-panel);
+    border-width: 1px;
+    border-color: var(--color-border);
+    border-radius: 6px;
+}
+
+.game-title {
+    margin-bottom: 32px;
+    font-size: 34px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    letter-spacing: 4px;
+    color: var(--color-text);
+}
+
+.game-title--danger {
+    color: var(--color-danger);
+}
+
+.menu-buttons {
+    flex-direction: column;
+}
+
+/* Settings controls */
+
+.menu-setting {
+    margin: 0 0 18px 0;
+}
+
+.menu-setting .unity-base-field__label {
+    min-width: 150px;
+    color: var(--color-muted);
+}
+
+.menu-setting .unity-base-slider__tracker {
+    height: 4px;
+    background-color: var(--color-border);
+    border-radius: 2px;
+}
+
+.menu-setting .unity-base-slider__dragger {
+    width: 16px;
+    height: 16px;
+    background-color: var(--color-accent);
+    border-width: 0;
+    border-radius: 8px;
+}
+
+.menu-setting .unity-base-popup-field__input {
+    background-color: var(--color-button);
+    border-color: var(--color-border);
+    color: var(--color-text);
+}
+
+/* Your original style, kept as it was. */
+.custom-label {
+    font-size: 20px;
+    -unity-font-style: bold;
+    color: rgb(68, 138, 255);
+}
