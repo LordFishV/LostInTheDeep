@@ -7,7 +7,7 @@
         <!-- START MENU -->
         <ui:VisualElement name="start-menu" class="menu-screen hidden">
             <ui:VisualElement class="menu-content">
-                <ui:Label text="GAME TITLE" class="game-title" />
+                <ui:Label text="Lost in the Deep" class="game-title" />
                 <ui:VisualElement class="menu-buttons">
                     <ui:Button name="new-game-button" text="New Game" class="menu-button" />
                     <ui:Button name="continue-button" text="Continue" class="menu-button" />

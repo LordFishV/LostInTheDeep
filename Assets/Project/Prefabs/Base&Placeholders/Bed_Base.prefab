@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 1184930444102397234}
   - component: {fileID: 8021484491019455910}
   - component: {fileID: 564884116179296169}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Cube
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -149,7 +149,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3134894388335960069}
   - component: {fileID: 6816129167999595104}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Bed_Base
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -202,7 +202,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4029356125912780610}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Root
   m_TagString: Untagged
   m_Icon: {fileID: 0}

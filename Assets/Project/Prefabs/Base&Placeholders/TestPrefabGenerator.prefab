@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 6744887328316694807}
   - component: {fileID: 7721844363709633264}
   - component: {fileID: 7920576055666138182}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: TestPrefabGenerator
   m_TagString: Untagged
   m_Icon: {fileID: 0}
